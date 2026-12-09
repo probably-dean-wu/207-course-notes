@@ -37,10 +37,7 @@ public class Week implements Iterable<String> {
     return new DayIterator();
   }
 
-  /** Yields the days of this week in order, starting with Sunday. */
   private class DayIterator implements Iterator<String> {
-
-    /** The index of the next day to return. */
     private int nextIndex = 0;
 
     @Override
