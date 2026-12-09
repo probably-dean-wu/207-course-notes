@@ -33,7 +33,6 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    // Each row is its own FlowLayout panel, which centres its contents.
     JPanel firstNamePanel = new JPanel(new FlowLayout());
     firstNamePanel.add(new JLabel("First name:"));
     firstNamePanel.add(new JTextField(12));
@@ -46,7 +45,6 @@ public class RegistrationForm {
     buttonPanel.add(new JButton("Submit"));
     buttonPanel.add(new JButton("Cancel"));
 
-    // The root panel stacks the three rows vertically.
     JPanel panel = new JPanel();
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
     panel.add(firstNamePanel);
