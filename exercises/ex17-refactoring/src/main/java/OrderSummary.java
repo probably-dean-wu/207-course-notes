@@ -43,16 +43,9 @@ import java.util.Locale;
  */
 public class OrderSummary {
 
-  /** An order's subtotal must be more than this to get the discount. */
   private static final double DISCOUNT_THRESHOLD = 200.0;
-
-  /** The fraction of the subtotal taken off when the discount applies. */
   private static final double DISCOUNT_RATE = 0.10;
-
-  /** The tax rate charged on the discounted amount. */
   private static final double TAX_RATE = 0.13;
-
-  /** An item costing at least this much counts as a premium item. */
   private static final double PREMIUM_PRICE = 100.0;
 
   /**
@@ -83,12 +76,6 @@ public class OrderSummary {
         customer, itemNames, itemPrices, premiumCount, subtotal, discount, tax, total);
   }
 
-  /**
-   * Returns the sum of the given prices.
-   *
-   * @param itemPrices the price of each item
-   * @return the total of all the prices
-   */
   private static double sumPrices(double[] itemPrices) {
     double subtotal = 0.0;
     for (double price : itemPrices) {
@@ -97,12 +84,6 @@ public class OrderSummary {
     return subtotal;
   }
 
-  /**
-   * Returns how many of the given prices are for premium items.
-   *
-   * @param itemPrices the price of each item
-   * @return the number of prices that are at least {@link #PREMIUM_PRICE}
-   */
   private static int countPremiumItems(double[] itemPrices) {
     int premiumCount = 0;
     for (double price : itemPrices) {
@@ -113,19 +94,6 @@ public class OrderSummary {
     return premiumCount;
   }
 
-  /**
-   * Formats the already-calculated figures of an order as a multi-line report.
-   *
-   * @param customer the customer's name
-   * @param itemNames the name of each item, in order
-   * @param itemPrices the price of each item, in the same order as {@code itemNames}
-   * @param premiumCount the number of premium items
-   * @param subtotal the sum of the item prices
-   * @param discount the discount taken off the subtotal
-   * @param tax the tax charged on the discounted amount
-   * @param total the final amount owed
-   * @return the formatted report, with lines separated by {@code \n}
-   */
   private static String buildReport(
       String customer,
       String[] itemNames,
@@ -150,13 +118,6 @@ public class OrderSummary {
     return report.toString();
   }
 
-  /**
-   * Formats one item of the order as a report line.
-   *
-   * @param name the item's name
-   * @param price the item's price
-   * @return the line for this item, ending in {@code \n}
-   */
   private static String formatItemLine(String name, double price) {
     return String.format(Locale.US, "%s: $%.2f\n", name, price);
   }
