@@ -169,7 +169,6 @@ public class NumberTriangle {
     // of the "APIs, JSON, and Files" chapter.
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
-    // The row of NumberTriangle objects built on the previous iteration.
     NumberTriangle[] previousRow = null;
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
@@ -178,8 +177,6 @@ public class NumberTriangle {
     String line = br.readLine();
     while (line != null) {
       String trimmed = line.trim();
-
-      // skip blank lines (e.g. a trailing empty line at the end of the file)
       if (!trimmed.isEmpty()) {
         String[] numbers = trimmed.split("\\s+");
         NumberTriangle[] row = new NumberTriangle[numbers.length];
@@ -190,8 +187,6 @@ public class NumberTriangle {
         if (previousRow == null) {
           top = row[0];
         } else {
-          // row[i + 1] is both the right child of previousRow[i] and the left
-          // child of previousRow[i + 1], so neighbouring parents share it.
           for (int i = 0; i < previousRow.length; i++) {
             previousRow[i].setLeft(row[i]);
             previousRow[i].setRight(row[i + 1]);
