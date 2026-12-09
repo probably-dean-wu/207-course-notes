@@ -22,8 +22,6 @@ public class DigitSum {
      */
     public static int digitSum(int n) {
         int sum = 0;
-        // Take the absolute value of each digit rather than of n itself:
-        // Math.abs(Integer.MIN_VALUE) overflows and stays negative.
         while (n != 0) {
             sum += Math.abs(n % 10);
             n /= 10;
