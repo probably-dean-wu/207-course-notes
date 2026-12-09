@@ -44,7 +44,6 @@ public class Gotchas {
   public static int[][] deepCopy(int[][] grid) {
     int[][] copy = new int[grid.length][];
     for (int i = 0; i < grid.length; i++) {
-      // a null row stays null instead of throwing
       copy[i] = grid[i] == null ? null : grid[i].clone();
     }
     return copy;
@@ -61,7 +60,6 @@ public class Gotchas {
    * @return true iff a and b hold the same int value
    */
   public static boolean sameValue(Integer a, Integer b) {
-    // Objects.equals compares values and, unlike a.equals(b), is safe if a is null
     return Objects.equals(a, b);
   }
 }
