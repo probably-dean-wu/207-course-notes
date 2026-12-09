@@ -58,7 +58,7 @@ public class Point {
   @Override
   public boolean equals(Object o) {
     if (!(o instanceof Point)) {
-      return false; // also covers o == null
+      return false;
     }
     Point other = (Point) o;
     return x == other.x && y == other.y;

@@ -18,9 +18,7 @@ public class MyHashing {
   public static final int MODULO = 42;
 
   /** Creates a MyHashing whose seed starts at 0. */
-  public MyHashing() {
-    // the seed field already defaults to 0, so there is nothing to set here
-  }
+  public MyHashing() {}
 
   /**
    * Creates a MyHashing with the given starting seed.
